@@ -1,7 +1,6 @@
 import requests
 import re
 from bs4 import BeautifulSoup
-from pathlib import Path
 
 def clean_text(text : str):
     return re.sub(r"\s+", "", text).strip()
@@ -94,7 +93,7 @@ def scrape(url : str):
     return car
                 
 def scrape_links(links:list[str]):
-    cars = []
+    cars = []  ## add error for removed listing
 
     for link in links:
         if link:

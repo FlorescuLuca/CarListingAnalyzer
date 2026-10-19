@@ -5,5 +5,4 @@ venv/
 .env
 
 data/
-*.db
-*.sqlite3
+*.json
