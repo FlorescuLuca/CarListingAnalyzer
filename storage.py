@@ -1,13 +1,18 @@
 from pathlib import Path
 import json
+from dataclasses import asdict
+from config import DATA_DIR, CARS_FILE
 
-DATA_DIR = Path("data")
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+json_file = CARS_FILE
 
-json_file = DATA_DIR / "cars.json"
+def write_json(path : Path, data):
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as file:
+        json.dump(data, file, indent = 4)
 
 def store_data(cars):
     if cars:
+        cars = [asdict(car) for car in cars]
         added_cars = 0
 
         if json_file.exists():
@@ -24,8 +29,7 @@ def store_data(cars):
                 existing_urls.add(car["url"])
                 added_cars += 1
 
-        with json_file.open("w", encoding="utf-8") as file:
-            json.dump(existing_cars, file, indent = 4)
+        write_json(json_file, existing_cars)
 
         print(f"Saved {added_cars} new cars. Total: {len(existing_cars)}")
         return
