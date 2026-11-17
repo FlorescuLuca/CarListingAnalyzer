@@ -3,10 +3,14 @@ from bs4 import BeautifulSoup
 from urllib.parse import urlparse, urljoin
 from link_storage import save_crawl_checkpoint, load_crawl_checkpoint, find_uncrawled_links
 from config import USER_AGENT, REQUEST_TIMEOUT_SECONDS
-def crawl(url : str) ->list[str]:
-    session = requests.session()
 
-    response = session.get(url, headers={"User-Agent": USER_AGENT}, timeout=REQUEST_TIMEOUT_SECONDS)
+
+def crawl(session: requests.Session, url: str) -> list[str]:
+    response = session.get(
+        url,
+        headers={"User-Agent": USER_AGENT},
+        timeout=REQUEST_TIMEOUT_SECONDS,
+    )
     response.raise_for_status()
 
     page_url = url
@@ -27,7 +31,8 @@ def crawl(url : str) ->list[str]:
 
     return links
 
-def crawl_new_pages() -> list[str]:
+
+def crawl_new_pages(session: requests.Session) -> list[str]:
     STARTING_URL = "https://www.autovit.ro/autoturisme"
     FILTER = "&search%5Border%5D=created_at_first%3Adesc"
     all_links = load_crawl_checkpoint()
@@ -35,10 +40,10 @@ def crawl_new_pages() -> list[str]:
     page_number = 1
 
     while True:
-        url = f"{STARTING_URL}?page={page_number}"
+        url = f"{STARTING_URL}?page={page_number}{FILTER}"
         print(f"Crawling page number #{page_number}{FILTER}")
 
-        links = crawl(url)
+        links = crawl(session, url)
 
         if not links:
             print("No listings found")
@@ -58,9 +63,9 @@ def crawl_new_pages() -> list[str]:
     print(f"Found {len(all_links)} links")
     return sorted(all_links)
 
-def crawl_all_pages() -> list[str]:
+
+def crawl_all_pages(session: requests.Session) -> list[str]:
     STARTING_URL = "https://www.autovit.ro/autoturisme"
-    FILTER = "&search%5Border%5D=created_at_first%3Adesc"
     all_links = load_crawl_checkpoint()
 
     page_number = 1
@@ -69,7 +74,7 @@ def crawl_all_pages() -> list[str]:
         url = f"{STARTING_URL}?page={page_number}"
         print(f"Crawling page number #{page_number}")
 
-        links = crawl(url)
+        links = crawl(session, url)
 
         if not links:
             print("No listings found")

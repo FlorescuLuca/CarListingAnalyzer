@@ -3,7 +3,8 @@ from pathlib import Path
 
 data_dir = Path(__file__).resolve().parent / "data"
 
-def read_json(filename):
+
+def read_json(filename: str) -> list:
     with (data_dir / filename).open(encoding="utf-8") as file:
         return json.load(file)
 
