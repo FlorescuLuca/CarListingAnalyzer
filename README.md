@@ -78,7 +78,7 @@ The model uses make, model, year, mileage, fuel, transmission, engine capacity, 
 
 ## Local data files
 
-The project uses these JSON files for listing and crawl state:
+The project uses these local files for listing data, crawl state, and the trained price model:
 
 | File | Purpose |
 | --- | --- |
@@ -87,6 +87,7 @@ The project uses these JSON files for listing and crawl state:
 | `used_links.json` | Successfully scraped listing URLs |
 | `checkpoint.json` | URLs collected during a crawl |
 | `failed_links.json` | URLs that could not be scraped successfully |
+| `car_price_model.cbm` | Trained price model used to estimate car prices |
 
 The scraper does not include a frontend; it is operated from the command line.
 
